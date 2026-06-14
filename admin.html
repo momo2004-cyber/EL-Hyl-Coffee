@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin - Gestion des tables | El Hyl Coffee</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #fcf9f5;
+            --warm-beige: #ece3d9;
+            --soft-brown: #8b6f5c;
+            --deep-brown: #4f3c32;
+            --dark: #2c2420;
+            --gold: #c9a87c;
+            --gold-light: #e8d5b8;
+            --green-success: #2ecc71;
+            --red-danger: #e74c3c;
+            --gray-light: #ecf0f1;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+            min-height: 100vh;
+        }
+
+        .admin-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .admin-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--deep-brown);
+        }
+
+        .admin-stats {
+            display: flex;
+            gap: 20px;
+            font-size: 0.9rem;
+        }
+
+        .stat {
+            background: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-label {
+            color: var(--soft-brown);
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .stat-value {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--deep-brown);
+            margin-top: 4px;
+        }
+
+        .tables-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .table-card {
+            background: white;
+            border: 2px solid var(--gold);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .table-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .table-card.available {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.1), rgba(46, 204, 113, 0.05));
+            border-color: var(--green-success);
+        }
+
+        .table-card.occupied {
+            background: linear-gradient(135deg, rgba(231, 76, 60, 0.1), rgba(231, 76, 60, 0.05));
+            border-color: var(--red-danger);
+        }
+
+        .table-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--deep-brown);
+            margin-bottom: 8px;
+        }
+
+        .table-status {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 6px 10px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .table-card.available .table-status {
+            background: var(--green-success);
+            color: white;
+        }
+
+        .table-card.occupied .table-status {
+            background: var(--red-danger);
+            color: white;
+        }
+
+        .table-chairs {
+            font-size: 0.85rem;
+            color: var(--soft-brown);
+            margin-top: 8px;
+        }
+
+        .toggle-btn {
+            background: none;
+            border: none;
+            color: var(--gold);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+            margin-top: 12px;
+        }
+
+        .toggle-btn:hover {
+            color: var(--deep-brown);
+        }
+
+        .info-section {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+
+        .info-section h3 {
+            color: var(--deep-brown);
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .info-text {
+            color: var(--soft-brown);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1>Gestion des tables</h1>
+            <div class="admin-stats">
+                <div class="stat">
+                    <div class="stat-label">Tables disponibles</div>
+                    <div class="stat-value"><span id="availableCount">10</span>/10</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Occupées</div>
+                    <div class="stat-value" id="occupiedCount">0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tables-grid" id="tablesGrid">
+            <!-- Tables générées par JavaScript -->
+        </div>
+
+        <div class="info-section">
+            <h3>Instructions</h3>
+            <div class="info-text">
+                Cliquez sur une table pour changer son statut disponible/occupée. Ces données sont synchronisées en temps réel sur la page de réservation pour les clients.
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

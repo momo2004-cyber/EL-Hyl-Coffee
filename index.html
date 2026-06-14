@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>El Hyl Coffee · Café de spécialité Alger</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <i class="fas fa-mug-hot"></i> El Hyl
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">L'histoire</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#reservations">Réservations</a></li>
+                <li><a href="#testimonials">Avis</a></li>
+                <li><a href="#contact" class="nav-cta">Contact</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>
+                    L'art du café<br>
+                    <span class="highlight">à l'origine</span>
+                </h1>
+                <p>
+                    À l'origine du café de spécialité en Algérie. El Hyl est un lieu de rencontre 
+                    et de partage à Alger, où le café est travaillé avec exigence et servi avec simplicité.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#menu" class="btn-primary">
+                        <i class="fas fa-coffee"></i> Découvrir
+                    </a>
+                    <a href="#reservations" class="btn-outline">
+                        <i class="fas fa-calendar-check"></i> Réserver
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="image-wrapper">
+                    <!-- Illustration SVG tasse/café -->
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="width:80%; height:80%;">
+                        <circle cx="100" cy="100" r="96" fill="#ece3d9" />
+                        <path d="M60 70 Q100 90 140 70 L130 130 Q100 150 70 130 Z" fill="#4f3c32" />
+                        <ellipse cx="100" cy="65" rx="40" ry="10" fill="#c9a87c" />
+                        <path d="M140 80 Q160 80 160 100 Q160 120 140 120" stroke="#4f3c32" stroke-width="6" fill="none" stroke-linecap="round" />
+                        <circle cx="80" cy="100" r="4" fill="#c9a87c" opacity="0.6" />
+                        <circle cx="100" cy="110" r="5" fill="#c9a87c" opacity="0.4" />
+                        <circle cx="120" cy="95" r="3" fill="#c9a87c" opacity="0.5" />
+                    </svg>
+                    <div class="floating-badge">
+                        <i class="fas fa-leaf"></i> 100% Arabica
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header fade-up">
+                <h2 class="section-title">Notre histoire</h2>
+                <p class="section-sub">Un héritage de passion et de précision</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-text fade-up">
+                    <p>
+                        Fondé en 2018 au cœur d'Alger, <strong>El Hyl Coffee</strong> est né d'une
+                        volonté : réinventer l'art du café en alliant tradition et modernité.
+                        Chaque grain est sélectionné avec soin, torréfié à la perfection, puis
+                        préparé avec une dévotion qui rend chaque tasse unique.
+                    </p>
+                    <p>
+                        Notre équipe de baristas passionnés vous accueille dans un cadre chaleureux,
+                        où le temps suspend son vol pour laisser place à l'instant présent.
+                    </p>
+                    <div class="signature">— El Hyl</div>
+                </div>
+                <div class="about-stats fade-up">
+                    <div class="stat-card">
+                        <span class="number">5+</span>
+                        <span class="label">Années d'expertise</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="number">12</span>
+                        <span class="label">Origines de grains</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="number">24</span>
+                        <span class="label">Recettes signatures</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="number">4,2</span>
+                        <span class="label">Avis Google (429 avis)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MENU ===== -->
+    <section class="menu" id="menu">
+        <div class="container">
+            <div class="section-header fade-up">
+                <h2 class="section-title">Notre menu</h2>
+                <p class="section-sub">Nos spécialités de café</p>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-card fade-up">
+                    <h3>Espresso</h3>
+                    <p class="desc">Shot intense, corps velouté</p>
+                    <span class="price">150 DA</span>
+                </div>
+                <div class="menu-card fade-up">
+                    <h3>Latte</h3>
+                    <p class="desc">Espresso & lait vapeur onctueux</p>
+                    <span class="price">250 DA</span>
+                </div>
+                <div class="menu-card fade-up">
+                    <h3>Flat White</h3>
+                    <p class="desc">Micro-mousse soyeuse, intensité douce</p>
+                    <span class="price">280 DA</span>
+                </div>
+                <div class="menu-card fade-up">
+                    <h3>Mocha</h3>
+                    <p class="desc">Espresso, chocolat & lait</p>
+                    <span class="price">300 DA</span>
+                </div>
+                <div class="menu-card fade-up">
+                    <h3>Iced Americano</h3>
+                    <p class="desc">Fraîcheur et caractère</p>
+                    <span class="price">200 DA</span>
+                </div>
+                <div class="menu-card fade-up">
+                    <h3>Chai Latte</h3>
+                    <p class="desc">Épices douces & miel</p>
+                    <span class="price">250 DA</span>
+                </div>
+                <div class="menu-card fade-up">
+                    <h3>Cappuccino</h3>
+                    <p class="desc">Espresso avec mousse de lait épaisse</p>
+                    <span class="price">270 DA</span>
+                </div>
+                <div class="menu-card fade-up">
+                    <h3>Americano</h3>
+                    <p class="desc">Espresso allongé à l'eau chaude</p>
+                    <span class="price">180 DA</span>
+                </div>
+                <div class="menu-card fade-up">
+                    <h3>Macchiato</h3>
+                    <p class="desc">Espresso tacheté de mousse de lait</p>
+                    <span class="price">220 DA</span>
+                </div>
+                <div class="menu-card fade-up">
+                    <h3>Cortado</h3>
+                    <p class="desc">Espresso & lait en proportions égales</p>
+                    <span class="price">200 DA</span>
+                </div>
+                <div class="menu-card fade-up">
+                    <h3>Affogato</h3>
+                    <p class="desc">Glace vanille nappée d'espresso chaud</p>
+                    <span class="price">320 DA</span>
+                </div>
+                <div class="menu-card fade-up">
+                    <h3>Café au lait</h3>
+                    <p class="desc">Café et lait chaud en parts égales</p>
+                    <span class="price">210 DA</span>
+                </div>
+            </div>
+            <p style="text-align:center; margin-top:24px; font-weight:300; color:#8b6f5c;">Prix par personne : 150–320 DA</p>
+        </div>
+    </section>
+
+    <!-- ===== RESERVATIONS ===== -->
+    <section class="reservations" id="reservations">
+        <div class="container">
+            <div class="section-header fade-up">
+                <h2 class="section-title">Réservations en ligne</h2>
+                <p class="section-sub">Vérifiez la disponibilité des tables en temps réel</p>
+            </div>
+            <div class="reservation-content">
+                <div class="reservation-form fade-up">
+                    <h3>Formulaire de réservation</h3>
+                    <form id="reservationForm">
+                        <div class="form-group">
+                            <label for="resDate">Date</label>
+                            <input type="date" id="resDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="resTime">Heure</label>
+                            <input type="time" id="resTime" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="resGuests">Nombre de personnes</label>
+                            <select id="resGuests" required>
+                                <option value="">Sélectionner...</option>
+                                <option value="1">1 personne</option>
+                                <option value="2">2 personnes</option>
+                                <option value="3">3 personnes</option>
+                                <option value="4">4 personnes</option>
+                                <option value="5">5+ personnes</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="resTable">Sélectionner une table</label>
+                            <select id="resTable" required>
+                                <option value="">Sélectionner une table...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="resName">Nom</label>
+                            <input type="text" id="resName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="resPhone">Téléphone</label>
+                            <input type="tel" id="resPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="resEmail">Email (optionnel)</label>
+                            <input type="email" id="resEmail">
+                        </div>
+                        <button type="submit" class="btn-primary">Soumettre la réservation</button>
+                    </form>
+                </div>
+                <div class="tables-section fade-up">
+                    <h3>Tables disponibles</h3>
+                    <div class="tables-grid" id="tablesDisplay">
+                        <!-- Tables générées par JavaScript -->
+                    </div>
+                    <p class="legend" style="margin-top: 20px; font-size: 0.9rem; color: var(--soft-brown);">
+                        <span style="display: inline-block; margin-right: 20px;">
+                            <span class="legend-box available"></span> Disponible
+                        </span>
+                        <span style="display: inline-block;">
+                            <span class="legend-box occupied"></span> Occupée
+                        </span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header fade-up">
+                <h2 class="section-title">Ils nous adorent</h2>
+                <p class="section-sub">Ce que nos clients disent</p>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card fade-up">
+                    <div class="stars">★★★★★</div>
+                    <blockquote>
+                        "Le meilleur café de la ville. L'ambiance est incroyable et le personnel
+                        connaît vraiment son métier. Un vrai sanctuaire pour les amateurs."
+                    </blockquote>
+                    <div class="author">Léa M. <span>· cliente régulière</span></div>
+                </div>
+                <div class="testimonial-card fade-up">
+                    <div class="stars">★★★★★</div>
+                    <blockquote>
+                        "Leur flat white est une révélation. On sent la qualité de la torréfaction
+                        à chaque gorgée. J'y vais tous les matins !"
+                    </blockquote>
+                    <div class="author">Thomas R. <span>· barista & passionné</span></div>
+                </div>
+                <div class="testimonial-card fade-up">
+                    <div class="stars">★★★★★</div>
+                    <blockquote>
+                        "L'accueil est chaleureux, le cadre magnifique. C'est l'endroit idéal pour
+                        travailler ou simplement déconnecter autour d'un bon café."
+                    </blockquote>
+                    <div class="author">Sarah K. <span>· designer & nomade</span></div>
+                </div>
+            </div>
+            <div style="text-align:center; margin-top:28px; font-size:0.9rem; color:#4f3c32;">
+                <i class="fab fa-facebook"></i> 5/5 sur Facebook (4 votes) · <i class="fab fa-google"></i> 4,2/5 (429 avis Google)
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="fade-up">Informations de contact</h2>
+            <div class="contact-info fade-up">
+                <div class="contact-info-item">
+                    <i class="fas fa-map-pin"></i> 36 Rue Hadj Ahmed Mohamed, Hydra, Alger
+                </div>
+                <div class="contact-info-item">
+                    <i class="fas fa-phone-alt"></i> 0551 33 65 20
+                </div>
+                <div class="contact-info-item">
+                    <i class="fas fa-envelope"></i> hello@elhylcoffee.com
+                </div>
+                <div class="contact-info-item">
+                    <i class="fas fa-clock"></i> 
+                    <div>
+                        Dimanche : 08:30–20:30<br>
+                        Lundi : 08:30–20:30<br>
+                        Mardi : 08:30–20:30<br>
+                        Mercredi : 08:30–20:30<br>
+                        Jeudi : 08:30–20:30<br>
+                        Vendredi : 09:00–13:00 · 14:00–21:00<br>
+                        Samedi : 09:00–21:00
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <a href="#" class="logo"><i class="fas fa-mug-hot"></i> El Hyl</a>
+            <div class="footer-socials">
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+            </div>
+            <div class="footer-copy">
+                &copy; 2025 El Hyl Coffee · Café de spécialité à Alger.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
